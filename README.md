@@ -1,32 +1,37 @@
-# Spam-Classification-Model
--A machine-learning spam classifier that predicts spam vs non-spam by analyzing word choice and word-frequency patterns in text messages.
+# Spam Classification Model
 
--Implemented an end-to-end pipeline including dataset preprocessing, CountVectorizer feature extraction, Multinomial Naive Bayes training, and confusion matrix evaluation.
+A machine-learning classifier that separates spam from normal (ham) text messages using word choice and word-frequency patterns.
 
--Simplified version of same language-pattern approach to healthcare research, such as tracking patient recovery progress by analyzing changes in word usage and emotional tone in clinical notes or patient journaling.
+- **Pipeline:** dataset preprocessing, `CountVectorizer` bag-of-words features, Multinomial Naive Bayes training, and confusion-matrix evaluation.
+- **Wider use:** the same language-pattern approach can be adapted to other text, such as clinical notes or patient journals. For example, it could track recovery by changes in word usage and emotional tone.
 
+## What it does
 
-### What this does
 - Trains a Multinomial Naive Bayes classifier on the SMS Spam Collection dataset.
-- Classifies sample messages as SPAM or HAM.
+- Classifies example messages as SPAM or HAM and prints the predictions.
 - Saves four charts:
-  - spam_vs_normal_donut.png
-  - normal_top_terms.png
-  - spam_top_terms.png
-  - classification_confusion_matrix.png
+  - `spam_vs_normal_donut.png`: class balance
+  - `normal_top_terms.png` and `spam_top_terms.png`: most frequent terms per class
+  - `classification_confusion_matrix.png`: confusion matrix
 
-### How to run
-1) Ensure dependencies are installed:
-   pandas, numpy, scikit-learn, matplotlib, seaborn
-2) Place spam.csv in the same folder.
-3) Run:
-   python mainn.py
+## Requirements
 
-### Outputs
-- Prints predictions for example messages.
-- Writes PNG files to the project directory.
+Python 3 with:
 
-### Notes
-- The word-frequency charts use hardcoded sample term counts for display.
-- The confusion matrix uses a pink macaron color gradient.
-"""
+```bash
+pip install -r requirements.txt
+```
+
+## How to run
+
+1. Download the SMS Spam Collection dataset and save it as `spam.csv` in this folder. It is not included in the repository.
+2. Run:
+
+   ```bash
+   python main.py
+   ```
+
+## Notes
+
+- The word-frequency charts use fixed example term counts for display; they are not computed from the dataset.
+- The confusion matrix uses a pink colour gradient.
